@@ -1,5 +1,7 @@
 # Pulse
 
+[Open the live dashboard](https://pulse-ops-codechan892.warmmica512.chatgpt.site/) · [Inspect the usage API](https://pulse-ops-codechan892.warmmica512.chatgpt.site/api/usage)
+
 A morning operations dashboard for eight services, October 1–30, 2026.
 
 ## Run locally
