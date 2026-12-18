@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse · Service overview</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:," />
+  <header>
+    <nav>
+      <b class="brand"
+        ><svg width="35" height="34" viewBox="0 0 35 34">
+          <rect width="34" height="34" rx="10" fill="#087e74" />
+          <path
+            d="M5 18h6l4-10 5 18 4-12 2 4h4"
+            fill="none"
+            stroke="white"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          /></svg
+        >Pulse</b
+      >
+      <span class="active">Overview</span>
+      <button id="quality">Data quality <small id="count"></small></button>
+      <span class="snapshot"
+        ><i></i> Data through <span id="latest"></span
+      ></span>
+    </nav>
+  </header>
+  <main>
+    <section class="toolbar">
+      <h1>Service overview</h1>
+      <div class="filters">
+        <button id="reset" hidden>Reset</button>
+        <label class="control"
+          ><span data-icon="layers"></span
+          ><select id="service" aria-label="Service">
+            <option value="">All services</option>
+          </select></label
+        >
+        <button class="control" id="range"></button>
+      </div>
+    </section>
+    <p id="loading" role="status">Loading usage…</p>
+    <div id="dashboard" hidden>
+      <div class="cards" aria-live="polite"></div>
+      <div class="middle">
+        <section class="panel chart">
+          <div class="charthead">
+            <h2>Daily trends</h2>
+            <div class="tabs" role="group" aria-label="Chart metric"></div>
+          </div>
+          <div
+            id="plot"
+            tabindex="0"
+            aria-label="Daily values, use arrow keys"
+          ></div>
+          <div id="coverage"></div>
+        </section>
+        <aside class="panel" aria-live="polite"></aside>
+      </div>
+    </div>
+    <section class="panel table" hidden>
+      <div class="tablehead">
+        <h2>Service breakdown <small id="total"></small></h2>
+        <label class="control"
+          ><span data-icon="search"></span
+          ><input
+            type="search"
+            id="query"
+            placeholder="Search service or region…"
+            aria-label="Search services or regions"
+        /></label>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><button data-sort="name">Service</button></th>
+              <th><button data-sort="requests">Requests</button></th>
+              <th><button data-sort="errors">Errors</button></th>
+              <th><button data-sort="rate">Error rate</button></th>
+              <th title="Final day's 95th percentile response time">
+                <button data-sort="latency">Latest p95</button>
+              </th>
+              <th><button data-sort="cost">Cost (USD)</button></th>
+              <th>Error trend</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="method"></div>
+    </section>
+    <footer>
+      Totals reflect available records.
+      <button id="review">Review data quality</button>
+    </footer>
+  </main>
+  <dialog id="notes">
+    <button class="close" aria-label="Close">×</button>
+    <h2>Data quality</h2>
+    <p>All services · Full dataset</p>
+    <div></div>
+  </dialog>
+  <dialog id="picker">
+    <button class="close" aria-label="Close">×</button>
+    <h2>Date range</h2>
+    <form>
+      <p>
+        <label>From <input type="date" id="start" required /></label
+        ><label>Through <input type="date" id="end" required /></label>
+      </p>
+      <button type="button" data-days="7">Last 7 days</button>
+      <button type="button" data-days="14">Last 14 days</button>
+      <button type="button" data-days="30">All dates</button>
+      <button class="primary">Apply dates</button>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</html>

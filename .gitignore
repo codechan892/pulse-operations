@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+*.log
+*.zip
+*.bundle
+.DS_Store
+.vscode/
+/SUBMISSION.md
